@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Ayudá a Papá Noel</title><meta name="description" content="Dos jueguitos de un solo botón para proyectar en Nochebuena."><meta name="theme-color" content="#17336b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="stylesheet" href="estilo.css"></head><body>
+<canvas id="c" width="1280" height="720" aria-label="Pantalla del juego"></canvas>
+<main id="menu"><div class="tarjeta"><h1>Ayudá a Papá Noel</h1>
+<div class="juegos"><button id="b1" disabled>Regalos a la chimenea</button><button id="b2" class="dos" disabled>Despertar a Papá Noel</button></div>
+<fieldset><legend>¿Quién juega?</legend><div class="niveles"><label><input type="radio" name="nivel" value="1"><span>Chiquitos</span></label><label><input type="radio" name="nivel" value="2" checked><span>Medianos</span></label><label><input type="radio" name="nivel" value="3"><span>Grandes</span></label></div></fieldset>
+<ul><li><b>Chimenea:</b> tocá la barra espaciadora o hacé clic para soltar el regalo. Son cinco por turno.</li><li><b>Despertar:</b> mantené apretada la barra mientras todos gritan.</li><li><b>Para pasar de uno a otro:</b> mantené apretada la P. Con Esc volvés acá.</li></ul><p id="aviso" role="status">Cargando el sonido…</p></div></main>
+<div id="fin" hidden><button id="otro">Otro turno</button><button id="dormir" class="dos">Despertar a Papá Noel</button></div>
+<script src="comun.js"></script><script src="sonidos.js"></script><script src="arte.js"></script><script src="sombra.js"></script><script src="chimenea.js"></script><script src="despertar.js"></script><script src="juego.js"></script></body></html>
