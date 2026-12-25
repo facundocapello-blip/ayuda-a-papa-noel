@@ -17,7 +17,7 @@ const Chimenea = (() => {
     E.resultados.push(bien); E.reg = null; E.espera = bien ? .55 : .9; fallasSeguidas = bien ? 0 : fallasSeguidas + 1;
     if (bien) { E.humo = 1; E.estira = 1; Efecto.gol(); Comun.sonar(pick(['bien1', 'bien2', 'bien3'])); let x; do x = 400 + Math.random() * 480; while (Math.abs(x - E.chx) < 130); E.chDest = x; E.mudar = E.t + .7; for (let i = 0; i < 26; i++) E.confeti.push({ x: E.chx, y: BOCA - 10, vx: (Math.random() - .5) * 420, vy: -260 - Math.random() * 330, c: i % 6, r: Math.random() * 6 }); }
     else if (tipo === 'tio') { E.tio.ay = 1; Comun.sonar('golpe', { vol: .5 }); Comun.sonar(pick(E.tio.pila.length > 1 ? ['ay1', 'ay3', 'ay3'] : ['ay1', 'ay2']), { en: .1 }); E.salta = 1; Comun.sonar('ladrido', { en: 1.1, vol: .5 }); }
-    else { E.splash = 1; Comun.sonar('chapuzon'); Comun.sonar('agua', { en: .35 }); }
+    else { E.splash = 1; Vajilla(); Comun.sonar('mesa', { en: .35 }); }
     if (E.resultados.length >= TOTAL) E.cierre = E.t + 1.7;
   }
   // La chimenea se ensancha sola si vienen errando: nadie se va sin embocar.
@@ -38,7 +38,7 @@ const Chimenea = (() => {
     const a = E.chw / 2 + 30; if (r.y > BOCA && r.y < C.cumY && Math.abs(r.x - E.chx) < a) { const s = Math.sign(r.x - E.chx) || 1; r.x = E.chx + s * a; r.vx = s * 200; }
     if (r.x > C.izq && r.x < C.der) { const yt = r.x < C.cumI ? C.cumY + (C.cumI - r.x) : r.x > C.cumD ? C.cumY + (r.x - C.cumD) : C.cumY; if (r.y > yt - 18) { r.y = yt - 18; r.rebotes++; const s = r.lado ||= r.x < E.chx ? -1 : 1; if (Math.sign(E.chx - r.x) === s && Math.abs(E.chx - r.x) < a + 30) r.lado = -s; r.vx = r.lado * 330; r.vy = -Math.max(130, 290 - r.rebotes * 45); r.vr = r.lado * 7; Efecto.toc(); } }
     if (r.y > 560 && r.x < C.izq + 40) { r.x += (112 - r.x) * Math.min(1, dt * 14); if (r.y > 585) { E.tio.pila.push(r.c); if (E.tio.pila.length > 5) E.tio.pila.shift(); terminar(false, 'tio'); } }
-    else if (r.y > 560 && r.x > C.der - 40) { r.x += (1140 - r.x) * Math.min(1, dt * 10); if (r.y > 648) { E.flot.push(r.c); if (E.flot.length > 4) E.flot.shift(); terminar(false, 'pileta'); } }
+    else if (r.y > 560 && r.x > C.der - 40) { r.x += (1140 - r.x) * Math.min(1, dt * 10); if (r.y > 636) { E.flot.push(r.c); if (E.flot.length > 4) E.flot.shift(); terminar(false, 'pileta'); } }
     else if (r.y > 700) terminar(false, r.x < 640 ? 'tio' : 'pileta');
   }
 
@@ -50,7 +50,7 @@ const Chimenea = (() => {
     if (E.sale) { const u = Math.min(1, (t - E.sale) / 3.2), k = u * u * (3 - 2 * u); if (u < 1) ARTE.trineo(g, E.sx + (640 - E.sx) * k, 168 + 345 * k * k, E.sdir, t, Math.min(1, u * 2)); }   // aterriza detrás de la casa
     ARTE.casa(g, t, { chx: E.chx, chw: E.chw, estira: E.estira, humo: E.humo, luz: E.sale ? Math.min(1, Math.max(.35, (t - E.sale - 3.5) * 3)) : .35 });
     if (detras) { g.save(); g.beginPath(); g.rect(E.chx - E.chw / 2, 0, E.chw, BOCA + 6); g.clip(); ARTE.regalo(g, r.x, r.y, r.r, r.c, r.k); g.restore(); }
-    ARTE.tio(g, t, E.tio); ARTE.pileta(g, t, E.flot, E.splash); ARTE.perro(g, t, E.salta);
+    ARTE.tio(g, t, E.tio); ARTE.mesa(g, t, E.flot, E.splash); ARTE.perro(g, t, E.salta);
     if (r && !detras) ARTE.regalo(g, r.x, r.y, r.r, r.c);
     if (!E.sale) ARTE.trineo(g, E.x, yTrineo(), E.dir, t);
     for (const p of E.confeti) { g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = ARTE.COLORES[p.c][0]; g.fillRect(-6, -4, 12, 8); g.restore(); }
