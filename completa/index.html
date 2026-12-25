@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Nochebuena · Ayudá a Papá Noel</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="noche.css"><link rel="stylesheet" href="celu.css"></head>
+<body id="noche-unida">
+<canvas id="c" width="1280" height="720" aria-label="Ayudá a Papá Noel"></canvas>
+<main id="menu">
+<section class="cabina">
+<h1>Ayudá a<br><em>Papá Noel</em></h1>
+<fieldset><legend>¿Quién juega?</legend><div class="niveles">
+<label><input type="radio" name="nivel" value="1" checked><span>Chiquitos</span></label>
+<label><input type="radio" name="nivel" value="2"><span>Medianos</span></label>
+<label><input type="radio" name="nivel" value="3"><span>Grandes</span></label></div></fieldset>
+<button id="b1" disabled><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 13h20v13H5zM3 8h24v6H3zM15 8v18M15 8C5 9 5 0 10 2Q14 3 15 8Q17 1 21 2C26 3 24 9 15 8Z"/></svg>Jugar a la chimenea</button>
+<div class="atajos"><button id="b2" disabled>Ir a despertar</button><button id="directo">Solo el control</button></div>
+<div id="aviso" role="status">Preparando el sonido…</div>
+</section>
+<aside id="vinculo"><h2>El control de la abuela</h2>
+<canvas id="qr" width="276" height="276" aria-label="Código QR para el celular"></canvas>
+<p id="estado" role="status">Conectando…</p><p id="nota">Escaneá con el celu en la misma red.</p>
+<button id="revisar" hidden>Ver QR otra vez</button></aside>
+<footer><span><b>Tocá</b> Soltar el regalo</span><span><b>Dedo apoyado</b> Gritar</span><span class="parado"><b>Celu acostado</b> Se ve más grande</span></footer>
+</main>
+<div id="fin" hidden><button id="otro">Otro turno</button><button id="dormir" class="dos">Despertar a Papá Noel</button></div>
+<div id="negro" hidden><div id="order" hidden aria-live="polite"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="glyph"/></svg><strong id="line1"></strong><strong id="line2"></strong></div></div>
+<script src="enlace.js"></script>
+<script src="comun.js"></script><script src="sonidos.js"></script><script src="arte.js"></script><script src="sombra.js"></script><script src="chimenea.js"></script><script src="despertar.js"></script><script src="juego.js"></script><script src="celu.js"></script>
+</body></html>
