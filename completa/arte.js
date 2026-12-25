@@ -118,29 +118,16 @@ const ARTE = (() => {
     g.fillStyle = '#c5202b'; g.beginPath(); g.moveTo(-86, -26); g.quadraticCurveTo(-96, -40, -106, -36); g.quadraticCurveTo(-88, 26, -56, 26); g.lineTo(44, 26); g.quadraticCurveTo(74, 24, 78, -14); g.quadraticCurveTo(50, 2, 20, 0); g.lineTo(-52, 0); g.quadraticCurveTo(-76, -4, -86, -26); g.fill(); trazo(g, 5, '#ffd23f', [-84, -20], [-52, 3], [20, 3], [74, -10]); g.restore();
   }
 
-  // El que duerme en la reposera con el disfraz puesto. s.ay: 1 → 0 después del golpe; s.pila: regalos que juntó
-  function tio(g, t, s) {
-    const a = Math.min(1, s.ay * 3), sac = s.ay > 0 ? Math.sin(t * 38) * 3 * s.ay : 0, res = Math.sin(t * 1.7) * 2.5 * (1 - a), ROJO = '#e02f35', PIEL = '#f3c09a', PELO = '#b5854a', CLARO = '#d6ab67';
-    g.save(); g.translate(150 + sac, 668); g.scale(1.2, 1.2); g.translate(0, -668);
+  function tio(g, t, s) {                                   // s.ay: 1 → 0 después del golpe; s.pila: regalos que juntó
+    const a = Math.min(1, s.ay * 3), sac = s.ay > 0 ? Math.sin(t * 38) * 3 * s.ay : 0, res = Math.sin(t * 1.7) * 2.5 * (1 - a); g.save(); g.translate(150 + sac, 0);
     trazo(g, 6, '#e8e8e8', [-72, 668], [-58, 618], [66, 624], [74, 668]); trazo(g, 15, '#3a86ff', [-86, 566], [-52, 622], [80, 628]); trazo(g, 5, '#fff', [-86, 566], [-52, 622], [80, 628]);
-    trazo(g, 21, '#c5262d', [16, 606], [50, 601], [74, 609]); trazo(g, 21, ROJO, [12, 603], [46, 598], [70, 606]); trazo(g, 9, '#fff', [76, 599], [73, 616]); trazo(g, 15, '#23242b', [86, 612], [94, 594]); trazo(g, 5, '#3d3f4a', [92, 616], [101, 596]);
-    g.save(); g.translate(-46, 612); g.rotate(a * .5);
-    // saco abierto, remera negra con el sol y cinturón
-    g.fillStyle = ROJO; disco(g, 24, -17, 45, 27 + res); g.save(); g.beginPath(); g.ellipse(24, -17, 45, 27 + res, 0, 0, TAU); g.clip(); g.fillStyle = '#fff'; disco(g, 20, -40 - res, 31, 25); g.fillStyle = '#1b2030'; disco(g, 20, -42 - res, 25, 22);
-    g.fillStyle = '#fff'; estrella(g, 21, -31 - res, 8.5, t * .1); estrella(g, 21, -31 - res, 8.5, t * .1 + .31); g.fillStyle = '#1b2030'; disco(g, 21, -31 - res, 3.6); g.fillStyle = '#fff'; disco(g, 21, -31 - res, 2); trazo(g, 8, '#23242b', [52, -50], [56, 14]); g.restore(); g.fillStyle = '#ffd23f'; caja(g, 47, -36 - res * .5, 13, 12, 3); g.fillStyle = '#23242b'; caja(g, 50.5, -32.5 - res * .5, 6, 5, 1);
-    // cabeza: rubio, barba corta y sonrisa
-    g.fillStyle = PELO; disco(g, -34, -50, 11, 16, .2); g.fillStyle = PIEL; disco(g, -12, -46, 26, 27); disco(g, -34, -42, 6, 8); g.fillStyle = '#e3a57e'; disco(g, -34, -42, 3, 4.5);
-    g.save(); g.beginPath(); g.ellipse(-12, -46, 26, 27, 0, 0, TAU); g.clip(); g.fillStyle = 'rgba(190,130,70,.42)'; g.beginPath(); g.moveTo(-38, -46); g.quadraticCurveTo(-26, -32, -12, -39); g.quadraticCurveTo(2, -45, 16, -38); g.lineTo(16, -14); g.lineTo(-40, -14); g.fill(); g.restore();
-    g.fillStyle = PELO; for (const [x, y, r] of [[-34, -60, 9], [-25, -67, 10], [-13, -70, 10], [-1, -69, 9], [8, -64, 7]]) disco(g, x, y, r, r * .85); g.fillStyle = CLARO; for (const [x, y, k] of [[-22, -65, .5], [-9, -67, .2], [3, -65, -.3], [-32, -56, .9]]) disco(g, x, y, 7, 3, k);
-    // gorro caído para atrás
-    g.fillStyle = ROJO; g.beginPath(); g.moveTo(-42, -66); g.quadraticCurveTo(-46, -100, -22, -103); g.quadraticCurveTo(2, -104, 9, -78); g.closePath(); g.fill(); g.fillStyle = '#c5262d'; g.beginPath(); g.moveTo(-20, -103); g.quadraticCurveTo(-58, -110, -66, -72); g.quadraticCurveTo(-54, -84, -41, -72); g.closePath(); g.fill(); g.fillStyle = '#fff'; disco(g, -66, -67 + res, 8); trazo(g, 11, '#fff', [-41, -67], [-18, -79], [10, -76]);
-    if (a > .2) { g.fillStyle = '#fff'; disco(g, -9, -50, 7); disco(g, 8, -51, 7); g.fillStyle = '#2f5d7c'; disco(g, -8, -50, 3.4); disco(g, 8, -51, 3.4); trazo(g, 3, '#8f6a3a', [-17, -61], [-6, -62]); trazo(g, 3, '#8f6a3a', [4, -63], [14, -61]); g.fillStyle = '#6b1a1a'; disco(g, 0, -30, 6.5, 8.5); }
-    else { g.lineWidth = 2.6; g.strokeStyle = '#4b2f1c'; g.lineCap = 'round'; for (const x of [-9, 8]) { g.beginPath(); g.arc(x, -52, 5.5, .25, Math.PI - .25); g.stroke(); } trazo(g, 3, '#8f6a3a', [-15, -58], [-5, -59]); trazo(g, 3, '#8f6a3a', [4, -59], [13, -58]);
-      g.fillStyle = '#7d2a25'; g.beginPath(); g.moveTo(-11, -36); g.quadraticCurveTo(1, -16, 12, -37); g.quadraticCurveTo(1, -32, -11, -36); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-9, -35); g.quadraticCurveTo(1, -24, 10, -36); g.quadraticCurveTo(1, -32, -9, -35); g.fill(); }
-    g.fillStyle = '#e7a883'; disco(g, 2, -43, 5, 4); for (let i = 0; i < Math.min(5, s.pila.length); i++) regalo(g, -18 + (i % 2) * 4, -114 - i * 22, .12 * (i % 2 ? 1 : -1), s.pila[i], .66);
-    g.restore(); const m = [a ? -72 : 0, a ? 556 : 608]; trazo(g, 14, '#c5262d', [-32, 588], m); trazo(g, 15, '#fff', m, [m[0] + (a ? -1 : 3), m[1] + (a ? -4 : 1)]); g.fillStyle = PIEL; disco(g, m[0] + (a ? -3 : 11), m[1] + (a ? -13 : 2), 7.5);
-    if (s.ay > 0) { g.fillStyle = '#ffd23f'; for (let i = 0; i < 5; i++) { const b = t * 5 + i * TAU / 5; estrella(g, -40 + Math.cos(b) * 52, 516 + Math.sin(b) * 13, 9, b); } }
-    else { g.fillStyle = '#fff'; g.font = '800 24px system-ui,sans-serif'; for (let i = 0; i < 2; i++) { const u = (t * .45 + i * .5) % 1; g.globalAlpha = Math.sin(u * Math.PI) * (s.pila.length ? 0 : .9); g.fillText('Z', -20 + u * 26, 512 - u * 46); } g.globalAlpha = 1; }
+    trazo(g, 17, '#eeb48c', [22, 606], [56, 602], [88, 612]); trazo(g, 9, '#2a9d5c', [92, 616], [98, 598]); trazo(g, 25, '#ff8c1a', [-4, 606], [34, 603]);
+    g.save(); g.translate(-46, 612); g.rotate(a * .5); g.fillStyle = '#fff'; disco(g, 24, -17, 42, 26 + res); g.fillStyle = '#eeb48c'; disco(g, -14, -44, 21); g.fillStyle = '#4b2f1c'; disco(g, -24, -50, 11, 16, .3); disco(g, 0, -36, 10, 4, .1);
+    if (a > .2) { g.fillStyle = '#fff'; disco(g, -9, -50, 6); disco(g, 5, -50, 6); g.fillStyle = '#1d120b'; disco(g, -8, -50, 2.6); disco(g, 5, -50, 2.6); g.fillStyle = '#6b1a1a'; disco(g, -2, -29, 6, 8); } else { g.fillStyle = '#1d120b'; caja(g, -17, -56, 13, 9, 3); caja(g, -1, -56, 13, 9, 3); trazo(g, 2.5, '#1d120b', [-5, -53], [0, -53]); }
+    for (let i = 0; i < Math.min(5, s.pila.length); i++) regalo(g, -14 + (i % 2) * 4, -74 - i * 24, .12 * (i % 2 ? 1 : -1), s.pila[i], .72);
+    g.restore(); trazo(g, 12, '#eeb48c', [-30, 590], [a ? -66 : -4, a ? 566 : 606]);
+    if (s.ay > 0) { g.fillStyle = '#ffd23f'; for (let i = 0; i < 5; i++) { const b = t * 5 + i * TAU / 5; estrella(g, -52 + Math.cos(b) * 52, 540 + Math.sin(b) * 14, 10, b); } }
+    else { g.fillStyle = '#fff'; g.font = '800 26px system-ui,sans-serif'; for (let i = 0; i < 2; i++) { const u = (t * .45 + i * .5) % 1; g.globalAlpha = Math.sin(u * Math.PI) * (s.pila.length ? 0 : .9); g.fillText('Z', -34 + u * 26, 530 - u * 46); } g.globalAlpha = 1; }
     g.restore();
   }
   function silla(g, x, y, k = 1) {                         // silla blanca de plástico

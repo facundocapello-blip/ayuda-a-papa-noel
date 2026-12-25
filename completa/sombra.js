@@ -1,4 +1,4 @@
-// Sombra dibujada de Papá Noel (reserva por si no hay grabación).
+// Copia de sombra.js de nochebuena-unificada con las mismas poses, pero a color: rubio, barba corta y disfraz de Papá Noel.
 // Escenario de 1280x720. Ángulos en grados. Torso y cabeza: 0 = derecho, + = hacia adelante.
 // Piernas y brazos: 0 = colgando, + = hacia adelante. "dir" 1 = mira a la derecha.
 const SOMBRA = (() => {
@@ -64,49 +64,69 @@ const SOMBRA = (() => {
     return null;
   }
 
+  const ROJO = '#e02f35', ATRAS = '#b8242c', PIEL = '#f3c09a', PELO = '#b5854a', CLARO = '#d6ab67', NEGRO = '#23242b';
+  function dibujarSilla(g, x, ang) {
+    const l = (c, w, ...q) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); q.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); };
+    g.save(); g.lineCap = g.lineJoin = 'round'; g.translate(x - 78, PISO); g.rotate(ang * R); l('#6b3b20', 17, [8, 0], [2, -128], [-34, -330]); l('#6b3b20', 17, [142, 0], [142, -112]); l('#8a5230', 9, [-14, -200], [-8, -150]); l('#c9493f', 20, [-14, -176], [-30, -296]); l('#8a5230', 21, [-4, -118], [150, -118]); l('#c9493f', 14, [6, -131], [144, -131]); g.restore();
+  }
+  const HABLA = [[2.3, 4.4], [6.65, 7.8], [8.2, 10.2], [11.75, 13.9]];
   function dibujar(g, modo, t) {
     const p = pose(modo, t); if (!p) return;
     const pt = (x, y, a, l) => [x + Math.sin(a * R) * l * p.dir, y + Math.cos(a * R) * l];
-    const linea = (w, ...q) => { g.lineWidth = w; g.beginPath(); q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
-    const disco = (x, y, rx, ry = rx, rot = 0) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill(); };
+    const linea = (c, w, ...q) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+    const disco = (c, x, y, rx, ry = rx, rot = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill(); };
+    const puño = (w, a, b) => { g.lineCap = 'butt'; linea('#fff', w, a, b); g.lineCap = 'round'; };
     g.save(); g.lineCap = g.lineJoin = 'round';
-    // silla: gira sobre la pata trasera al caerse
-    g.save(); g.translate(p.sx - 78, PISO); g.rotate(p.silla * R); g.lineCap = 'butt';
-    linea(15, [8, 0], [2, -128], [-34, -330]); linea(15, [142, 0], [142, -118]); linea(19, [-4, -118], [152, -118]); linea(12, [-30, -300], [-30, -302]); g.restore();
+    disco('rgba(60,25,10,.25)', p.sx + 10, PISO + 16, 150, 13); if (p.x < 1300) disco('rgba(60,25,10,.2)', p.x + 40, PISO + 24, 130, 11);
+    dibujarSilla(g, p.sx, p.silla);
     const cadera = [p.x, p.y], hombro = pt(p.x, p.y, 180 - p.tor, 172);
-    const pierna = (a, b) => {
-      const r = pt(...cadera, a, 112), o = pt(...r, b, 112); linea(74, cadera, r); linea(62, r, o); linea(74, pt(...r, b, 92), pt(...r, b, 96));
-      g.save(); g.translate(...o); g.scale(p.dir, 1); g.rotate(-b * R); g.beginPath(); g.roundRect(-30, -14, 98, 46, 20); g.fill(); g.restore();
-    };
-    const brazo = (a, b, bolsa) => {
-      const h = pt(...hombro, p.tor * -1, 22), c = pt(...h, a, 88), m = pt(...c, b, 84); linea(54, h, c); linea(46, c, m); linea(58, pt(...c, b, 66), pt(...c, b, 69)); disco(...m, 25);
-      if (p.gorro === 2 && !bolsa) gorro(m[0], m[1] - 6, p.tor * .3, 1);
+    const pierna = (a, b, c) => {
+      const r = pt(...cadera, a, 112), o = pt(...r, b, 112); linea(c, 74, cadera, r); linea(c, 60, r, o);
+      g.save(); g.translate(...o); g.scale(p.dir, 1); g.rotate(-b * R); g.fillStyle = NEGRO; g.beginPath(); g.roundRect(-31, -20, 100, 52, 21); g.fill(); g.fillStyle = '#4a4c59'; g.beginPath(); g.roundRect(-31, 22, 100, 10, 5); g.fill(); g.restore(); puño(76, pt(...r, b, 74), pt(...r, b, 98));
     };
     const gorro = (x, y, ang, caida) => {
       g.save(); g.translate(x, y); g.scale(p.dir, 1); g.rotate(ang * R);
       const k = p.gor * caida, tx = -98 + 26 * k, ty = -18 - 62 * -k * .9 - 30;
-      g.beginPath(); g.moveTo(-54, -18); g.quadraticCurveTo(-50, -92, 4, -88); g.quadraticCurveTo(50, -80, 56, -26); g.closePath(); g.fill();
-      g.beginPath(); g.moveTo(30, -76); g.quadraticCurveTo(-30, -122, tx, ty); g.quadraticCurveTo(-60, -40, -48, -24); g.closePath(); g.fill();
-      disco(tx - 6, ty + 8, 21); g.lineWidth = 27; g.beginPath(); g.moveTo(-54, -14); g.quadraticCurveTo(0, -36, 56, -24); g.stroke(); g.restore();
+      g.fillStyle = ROJO; g.beginPath(); g.moveTo(-54, -18); g.quadraticCurveTo(-50, -92, 4, -88); g.quadraticCurveTo(50, -80, 56, -26); g.closePath(); g.fill();
+      g.fillStyle = '#c5262d'; g.beginPath(); g.moveTo(30, -76); g.quadraticCurveTo(-30, -122, tx, ty); g.quadraticCurveTo(-60, -40, -48, -24); g.closePath(); g.fill();
+      disco('#fff', tx - 6, ty + 8, 21); g.strokeStyle = '#fff'; g.lineWidth = 27; g.beginPath(); g.moveTo(-54, -14); g.quadraticCurveTo(0, -36, 56, -24); g.stroke(); g.restore();
+    };
+    const brazo = (a, b, bolsa, col) => {
+      const h = pt(...hombro, p.tor * -1, 22), c = pt(...h, a, 88), m = pt(...c, b, 84); linea(col, 54, h, c); linea(col, 46, c, m); disco(PIEL, ...pt(...m, b, 8), 24); puño(58, pt(...c, b, 58), pt(...c, b, 78));
+      if (p.gorro === 2 && !bolsa) gorro(m[0], m[1] - 6, p.tor * .3, 1);
     };
     // bolsa: en el piso hasta que la agarra al pasar corriendo
-    if (p.x < 720) { disco(905, PISO - 78, 104, 90); linea(44, [905, PISO - 150], [893, PISO - 190]); linea(30, [893, PISO - 196], [868, PISO - 214]); linea(30, [893, PISO - 196], [916, PISO - 218]); }
-    else { disco(hombro[0] - 112, hombro[1] + 72, 88, 112, .25); linea(40, [hombro[0] - 70, hombro[1] - 10], [hombro[0] + 20, hombro[1] + 6]); }
-    brazo(p.bb, p.cb, true); pierna(p.pb, p.rb);
-    // torso y panza
-    g.save(); g.translate(...cadera); g.scale(p.dir, 1); g.rotate(p.tor * R);
-    g.beginPath(); g.moveTo(-64, 26); g.bezierCurveTo(-86, -60, -66, -150, -40, -188); g.quadraticCurveTo(4, -212, 44, -178); g.bezierCurveTo(70, -140, 60, -40, 66, 30); g.closePath(); g.fill();
-    disco(24, -66, 82 * p.panza, 96 * (1 + (p.panza - 1) * .5)); disco(0, 6, 76, 40); g.restore();
-    pierna(p.pa, p.ra);
-    // cabeza, nariz y barba
-    const cab = pt(...hombro, 180 - p.cab, 62);
-    linea(60, hombro, cab);
-    g.save(); g.translate(...cab); g.scale(p.dir, 1); g.rotate(p.cab * R); disco(0, 0, 53, 55); disco(56, -4, 17, 14);
-    g.beginPath(); g.moveTo(44, 8); g.bezierCurveTo(98, 10, 122, 70, 98, 142); g.bezierCurveTo(84, 118, 74, 124, 62, 132); g.bezierCurveTo(48, 112, 20, 116, -8, 88); g.bezierCurveTo(-34, 60, -46, 30, -40, 4); g.closePath(); g.fill(); g.restore();
-    if (p.gorro === 1) gorro(...cab, p.cab, 1);
+    const B = '#c98b4f', B2 = '#a66e38';
+    if (p.x < 720) { ARTE.regalo(g, 868, PISO - 158, -.3, 2, 1.7); ARTE.regalo(g, 944, PISO - 160, .3, 1, 1.6); disco(B, 905, PISO - 70, 104, 92); disco('rgba(255,255,255,.13)', 875, PISO - 95, 40, 50, .3); linea(B2, 26, [850, PISO - 146], [905, PISO - 138], [960, PISO - 146]); linea('#ffd23f', 7, [846, PISO - 132], [905, PISO - 124], [964, PISO - 132]); }
+    else { disco(B, hombro[0] - 112, hombro[1] + 72, 88, 112, .25); linea(B2, 34, [hombro[0] - 70, hombro[1] - 10], [hombro[0] + 20, hombro[1] + 6]); }
+    brazo(p.bb, p.cb, true, ATRAS); pierna(p.pb, p.rb, ATRAS);
+    // saco abierto, remera negra con el sol y cinturón
+    g.save(); g.translate(...cadera); g.scale(p.dir, 1); g.rotate(p.tor * R); const T = new Path2D(), k = p.panza;
+    T.moveTo(-64, 26); T.bezierCurveTo(-86, -60, -66, -150, -40, -188); T.quadraticCurveTo(4, -212, 44, -178); T.bezierCurveTo(70, -140, 60, -40, 66, 30); T.closePath(); T.moveTo(24 + 82 * k, -66); T.ellipse(24, -66, 82 * k, 96 * (1 + (k - 1) * .5), 0, 0, Math.PI * 2);
+    disco(ROJO, 0, 6, 76, 40); g.fillStyle = ROJO; g.fill(T); g.save(); g.clip(T); disco('#fff', 64, -98, 62 * k, 96); disco('#1b2030', 76, -100, 60 * k, 88);
+    g.fillStyle = '#fff'; const sx = 62 * k; ARTE.estrella(g, sx, -104, 24, 0); ARTE.estrella(g, sx, -104, 24, .314); disco('#1b2030', sx, -104, 10); disco('#fff', sx, -104, 5.5);
+    g.fillStyle = NEGRO; g.fillRect(-100, -30, 240, 25); g.restore(); g.fillStyle = '#ffd23f'; g.beginPath(); g.roundRect(48 * k, -36, 38, 36, 7); g.fill(); g.fillStyle = NEGRO; g.beginPath(); g.roundRect(48 * k + 10, -26, 18, 16, 3); g.fill(); g.restore();
+    pierna(p.pa, p.ra, ROJO);
+    // cabeza
+    const cab = pt(...hombro, 180 - p.cab, 66); linea('#e0a57f', 44, hombro, cab); linea('#fff', 30, pt(...hombro, 90, -26), pt(...hombro, 90, 26));
+    const duerme = modo !== 'despierta' || t < .36, habla = modo === 'vuelta' ? t > .9 && t < 2.6 : modo === 'despierta' && HABLA.some(([a, b]) => t > a && t < b);
+    g.save(); g.translate(...cab); g.scale(p.dir, 1); g.rotate(p.cab * R);
+    disco(PELO, -24, -12, 42, 47); disco(PIEL, 6, 0, 54, 57); g.save(); g.beginPath(); g.ellipse(6, 0, 54, 57, 0, 0, 7); g.clip(); g.fillStyle = 'rgba(190,130,70,.42)'; g.beginPath(); g.moveTo(-50, 0); g.quadraticCurveTo(-20, 32, 10, 14); g.quadraticCurveTo(38, 6, 62, 16); g.lineTo(62, 70); g.lineTo(-50, 70); g.fill(); g.restore();
+    disco(PIEL, -26, 6, 12, 16); disco('#e3a57e', -26, 6, 6, 9);
+    for (const [x, y, r] of [[-46, -26, 17], [-34, -42, 19], [-12, -52, 19], [12, -53, 18], [33, -45, 15], [46, -33, 10]]) disco(PELO, x, y, r, r * .85); for (const [x, y, a] of [[-32, -34, .6], [-8, -44, .2], [16, -46, -.1], [36, -38, .5]]) disco(CLARO, x, y, 14, 5.5, a);
+    if (duerme) for (const x of [16, 43]) { g.strokeStyle = '#4b2f1c'; g.lineWidth = 5; g.beginPath(); g.arc(x, -14, 9, .25, Math.PI - .25); g.stroke(); }
+    else for (const x of [16, 43]) { const z = t < 2.2 ? 1.2 : 1, cierra = t > 4.5 && t % 2.6 < .12; if (cierra) linea('#4b2f1c', 5, [x - 9, -10], [x + 9, -10]); else { disco('#fff', x, -11, 12 * z, 13 * z); disco('#2f5d7c', x + 3, -11, 6.5); disco('#10202c', x + 3, -11, 3.2); } }
+    const ceja = duerme ? -28 : -34; linea('#8f6a3a', 6, [7, ceja], [24, ceja - 3]); linea('#8f6a3a', 6, [36, ceja - 3], [52, ceja]); disco('#e7a883', 34, 6, 11, 8.5);
+    if (modo === 'ronca' || modo === 'fuerte') { const a = Math.min(1.3, (p.panza - 1) / .14); disco('#7d2a25', 28, 30, 10 + 5 * a, 5 + 12 * a); if (a > .35) disco('#e5737b', 28, 34 + 7 * a, 8, 4 * a); }
+    else if (habla) disco('#7d2a25', 28, 30, 15, 4 + 11 * Math.abs(Math.sin(t * 13)));
+    else if (!duerme && t < 5) disco('#7d2a25', 28, 31, 10, 14);
+    else { g.fillStyle = '#7d2a25'; g.beginPath(); g.moveTo(4, 23); g.quadraticCurveTo(28, 58, 52, 21); g.quadraticCurveTo(28, 30, 4, 23); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(8, 25); g.quadraticCurveTo(28, 43, 48, 23); g.quadraticCurveTo(28, 30, 8, 25); g.fill(); }
+    g.restore();
+    if (p.gorro === 1) gorro(...pt(...cab, 180 - p.cab, 24), p.cab, 1);
     if (p.gorro === 0 && t > 1.7 && t < 10.76) { const c = Math.min(1, (t - 1.7) / .7); gorro(330 + 330 * c, PISO + 12 - 260 * Math.sin(Math.PI * c) * (c < 1 ? 1 : 0), c * 360, 0); }
-    brazo(p.ba, p.ca, false);
+    brazo(p.ba, p.ca, false, ROJO);
+    if (modo === 'ronca' || modo === 'fuerte') { g.textAlign = 'center'; for (let i = 0; i < 3; i++) { const u = (t * .32 + i / 3) % 1, s = (modo === 'fuerte' ? 84 : 58) * (.5 + u); g.globalAlpha = Math.sin(u * Math.PI); g.font = '800 ' + s + 'px Fredoka,system-ui,sans-serif'; g.lineWidth = 9; g.strokeStyle = '#7a3d12'; g.strokeText('Z', 470 - u * 60 + Math.sin(u * 7 + i) * 14, 270 - u * 170); g.fillStyle = '#fff'; g.fillText('Z', 470 - u * 60 + Math.sin(u * 7 + i) * 14, 270 - u * 170); } g.globalAlpha = 1; }
     g.restore();
   }
-  return { dibujar, D };
+  return { dibujar, dibujarSilla, D };
 })();

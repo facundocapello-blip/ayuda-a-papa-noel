@@ -37,7 +37,7 @@ const Chimenea = (() => {
     if (!r.rebotes && y0 <= BOCA && r.y > BOCA - 6 && Math.abs(r.x - E.chx) < E.chw / 2 + 4) { r.modo = 'adentro'; return; }
     const a = E.chw / 2 + 30; if (r.y > BOCA && r.y < C.cumY && Math.abs(r.x - E.chx) < a) { const s = Math.sign(r.x - E.chx) || 1; r.x = E.chx + s * a; r.vx = s * 200; }
     if (r.x > C.izq && r.x < C.der) { const yt = r.x < C.cumI ? C.cumY + (C.cumI - r.x) : r.x > C.cumD ? C.cumY + (r.x - C.cumD) : C.cumY; if (r.y > yt - 18) { r.y = yt - 18; r.rebotes++; const s = r.lado ||= r.x < E.chx ? -1 : 1; if (Math.sign(E.chx - r.x) === s && Math.abs(E.chx - r.x) < a + 30) r.lado = -s; r.vx = r.lado * 330; r.vy = -Math.max(130, 290 - r.rebotes * 45); r.vr = r.lado * 7; Efecto.toc(); } }
-    if (r.y > 560 && r.x < C.izq + 40) { r.x += (84 - r.x) * Math.min(1, dt * 14); if (r.y > 540) { E.tio.pila.push(r.c); if (E.tio.pila.length > 5) E.tio.pila.shift(); terminar(false, 'tio'); } }
+    if (r.y > 560 && r.x < C.izq + 40) { r.x += (112 - r.x) * Math.min(1, dt * 14); if (r.y > 585) { E.tio.pila.push(r.c); if (E.tio.pila.length > 5) E.tio.pila.shift(); terminar(false, 'tio'); } }
     else if (r.y > 560 && r.x > C.der - 40) { r.x += (1140 - r.x) * Math.min(1, dt * 10); if (r.y > 636) { E.flot.push(r.c); if (E.flot.length > 4) E.flot.shift(); terminar(false, 'pileta'); } }
     else if (r.y > 700) terminar(false, r.x < 640 ? 'tio' : 'pileta');
   }
