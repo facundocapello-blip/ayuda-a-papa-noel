@@ -1,5 +1,5 @@
 // Guarda la versión completa en la primera visita. Al publicar cambios, subir VERSION.
-const VERSION = 'v2', TODO = ['./', 'index.html', 'estilo.css', 'noche.css', 'celu.css', 'enlace.js', 'comun.js', 'sonidos.js', 'arte.js', 'sombra.js', 'chimenea.js', 'despertar.js', 'juego.js', 'celu.js', 'fredoka-latin-700-normal.woff2', 'nunito-latin-800-normal.woff2'];
+const VERSION = 'v3', TODO = ['./', 'index.html', 'estilo.css', 'noche.css', 'celu.css', 'enlace.js', 'comun.js', 'sonidos.js', 'arte.js', 'sombra.js', 'chimenea.js', 'despertar.js', 'juego.js', 'celu.js', 'fredoka-latin-700-normal.woff2', 'nunito-latin-800-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open('completa-' + VERSION).then(c => c.addAll(TODO.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 // Si había una versión vieja guardada, recarga la página abierta para que se vea la nueva sin tener que hacer nada.
 self.addEventListener('activate', e => e.waitUntil((async () => {
